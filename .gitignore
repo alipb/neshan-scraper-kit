@@ -1,0 +1,25 @@
+# Local engine state, database, logs, and downloaded browser
+.engine/
+.env
+
+# Scraped output files
+results-*.csv
+results-*.json
+*-filtered.csv
+saveh-*
+*.xlsx
+tests/live_*
+tests/final_*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
