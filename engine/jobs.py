@@ -452,7 +452,7 @@ class Worker:
         done_kws = {r.get("input_id") for r in existing if r.get("input_id")}
 
         try:
-            with browser.Browser(headless=self.headless) as b:
+            with browser.Browser(headless=self.headless, direct=not bool(d.get("proxies"))) as b:
                 page = Page(b.cdp)
                 for idx, kw in enumerate(kws):
                     if self._active_stop.is_set() or self._stop.is_set():
@@ -474,7 +474,7 @@ class Worker:
                         self.store.update(
                             jid,
                             status="failed",
-                            error="unusual-traffic page: Neshan returned HTTP 403/429 (turn off VPN/foreign proxy or wait if rate-limited)",
+                            error="unusual-traffic page: خطای 403/429 نشان — دسترسی با IP غیرایرانی (VPN/TUN) یا IP محدودشده مسدود است. لطفاً VPN را خاموش کنید.",
                         )
                         return
 

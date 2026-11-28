@@ -253,7 +253,7 @@ class Browser:
     """A Chrome whose DevTools socket is on 127.0.0.1; `cdp` is the browser-level CDP. Headless by
     default; headless=False runs it as a normal window off-screen."""
 
-    def __init__(self, path=None, headless=True, profile=None, lang="en-US", timeout=30):
+    def __init__(self, path=None, headless=True, profile=None, lang="en-US", timeout=30, direct=True):
         self.path = path or find_chrome()
         if not self.path:
             raise BrowserError(f"No Chrome, Chromium, Edge or Brave found. Run `{PY} scripts/engine.py start`, "
@@ -267,6 +267,8 @@ class Browser:
                 "--metrics-recording-only", "--no-pings", "--disable-client-side-phishing-detection",
                 "--disable-blink-features=AutomationControlled", "--window-size=1280,900",
                 f"--lang={lang}", "--disable-dev-shm-usage"]
+        if direct:
+            args.append("--no-proxy-server")
         if headless and not always_headless(self.path):  # the shell is always headless
             args.append("--headless=new")
         elif not headless:

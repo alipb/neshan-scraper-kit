@@ -245,7 +245,8 @@ async function refresh() {{
         <div>
           <span class="badge ${{j.Status}}">${{j.Status}}</span>
           <b class="job-name">${{j.Name}}</b>
-          <div class="meta">${{st}} · ${{dtStr}}${{j.Error ? ' · ' + j.Error : ''}}</div>
+          <div class="meta">${{st}} · ${{dtStr}}</div>
+          ${{j.Error ? `<div class="meta btn-bad">${{j.Error}}</div>` : ''}}
         </div>
         <div class="row job-actions">
           <a class="btn-sm" href="/api/v1/jobs/${{j.ID}}/download?format=leads">Leads CSV</a>
